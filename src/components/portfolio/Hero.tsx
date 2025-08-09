@@ -4,7 +4,7 @@ import Particles from "react-tsparticles";
 import { loadSlim } from "tsparticles-slim";
 import type { Container, Engine } from "tsparticles-engine";
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Instagram, Youtube, ArrowDown } from "lucide-react";
+import { Github, Linkedin, ArrowDown } from "lucide-react";
 
 const Hero = () => {
   const particlesInit = useCallback(async (engine: Engine) => {
@@ -16,14 +16,12 @@ const Hero = () => {
   }, []);
 
   const socialLinks = [
-    { icon: Github, href: "https://github.com/mohammadraheem", label: "GitHub" },
-    { icon: Linkedin, href: "https://linkedin.com/in/mohammadraheem", label: "LinkedIn" },
-    { icon: Instagram, href: "https://instagram.com/thunder_strike_771", label: "Instagram" },
-    { icon: Youtube, href: "https://youtube.com/@thunder_strike_771", label: "YouTube" }
+    { icon: Github, href: "https://github.com/mohammadraheem786", label: "GitHub" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/mohammad-raheem-400783294/", label: "LinkedIn" },
   ];
 
   const scrollToAbout = () => {
-    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -35,9 +33,7 @@ const Hero = () => {
         loaded={particlesLoaded}
         className="absolute inset-0"
         options={{
-          background: {
-            color: { value: "transparent" },
-          },
+          background: { color: { value: "transparent" } },
           fpsLimit: 120,
           interactivity: {
             events: {
@@ -45,38 +41,17 @@ const Hero = () => {
               onHover: { enable: true, mode: "repulse" },
               resize: true,
             },
-            modes: {
-              push: { quantity: 4 },
-              repulse: { distance: 200, duration: 0.4 },
-            },
+            modes: { push: { quantity: 4 }, repulse: { distance: 200, duration: 0.4 } },
           },
           particles: {
             color: { value: "#3b82f6" },
-            links: {
-              color: "#3b82f6",
-              distance: 150,
-              enable: true,
-              opacity: 0.3,
-              width: 1,
-            },
+            links: { color: "#3b82f6", distance: 150, enable: true, opacity: 0.3, width: 1 },
             collisions: { enable: true },
-            move: {
-              direction: "none",
-              enable: true,
-              outModes: { default: "bounce" },
-              random: false,
-              speed: 1,
-              straight: false,
-            },
-            number: {
-              density: { enable: true, area: 800 },
-              value: 80,
-            },
+            move: { direction: "none", enable: true, outModes: { default: "bounce" }, speed: 1 },
+            number: { density: { enable: true, area: 800 }, value: 80 },
             opacity: { value: 0.5 },
             shape: { type: "circle" },
-            size: {
-              value: { min: 1, max: 5 },
-            },
+            size: { value: { min: 1, max: 5 } },
           },
           detectRetina: true,
         }}
@@ -90,28 +65,27 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="space-y-8"
         >
-          {/* Name and Title */}
-          <div className="space-y-4">
-            <motion.h1 
-              className="text-6xl md:text-8xl font-bold bg-gradient-text bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient-shift"
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
-            >
-              Mohammad Raheem
-            </motion.h1>
-            
-            <motion.div
-              className="text-xl md:text-2xl text-muted-foreground font-medium"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 1 }}
-            >
-              <span className="inline-block overflow-hidden whitespace-nowrap border-r-2 border-primary animate-typing">
-                MERN Stack Developer | Tech-Lead Intern | Content Creator
-              </span>
-            </motion.div>
-          </div>
+          {/* Animated Name */}
+          <motion.h1
+            className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-indigo-400 via-pink-500 to-yellow-400 bg-clip-text text-transparent animate-gradient-shift"
+            initial={{ opacity: 0, scale: 0.8, letterSpacing: "-0.1em" }}
+            animate={{ opacity: 1, scale: 1, letterSpacing: "0em" }}
+            transition={{ duration: 1, ease: "easeOut" }}
+          >
+            Mohammad Raheem
+          </motion.h1>
+
+          {/* Role */}
+          <motion.div
+            className="text-xl md:text-2xl font-semibold text-muted-foreground"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.8 }}
+          >
+            <span className="inline-block overflow-hidden whitespace-nowrap border-r-2 border-primary animate-typing-glow">
+              MERN Stack Developer
+            </span>
+          </motion.div>
 
           {/* Description */}
           <motion.p
@@ -120,9 +94,9 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.5 }}
           >
-            Building scalable web applications with modern technologies. Currently working as 
-            Tech-Lead Intern at Liquidity Systems, creating innovative solutions and sharing 
-            knowledge through content creation.
+            Building <span className="text-primary font-medium">Scalable Web Applications</span> With Modern Technologies. Currently Working As
+            <span className="text-accent font-medium"> Backend Developer Intern at Devaus Software Solutions</span>, creating innovative solutions and
+            Sharing Knowledge Through <span className="text-pink-500 font-medium">Content Creation</span>.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -132,18 +106,18 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 2 }}
           >
-            <Button 
-              size="lg" 
+            <Button
+              size="lg"
               className="bg-primary hover:bg-primary-glow shadow-glow hover:shadow-xl transition-all duration-300 px-8 py-3"
-              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
             >
               View My Work
             </Button>
-            <Button 
-              variant="outline" 
-              size="lg" 
+            <Button
+              variant="outline"
+              size="lg"
               className="border-accent text-accent hover:bg-accent hover:text-accent-foreground px-8 py-3 transition-all duration-300"
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
             >
               Get In Touch
             </Button>
@@ -192,6 +166,29 @@ const Hero = () => {
           </Button>
         </motion.div>
       </div>
+
+      {/* Extra CSS Animations */}
+      <style>{`
+        @keyframes gradient-shift {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        .animate-gradient-shift {
+          background-size: 200% auto;
+          animation: gradient-shift 6s ease infinite;
+        }
+        @keyframes typing-glow {
+          from { width: 0 }
+          to { width: 100% }
+        }
+        .animate-typing-glow {
+          animation: typing-glow 3s steps(20, end) forwards, blink 0.8s infinite;
+        }
+        @keyframes blink {
+          50% { border-color: transparent; }
+        }
+      `}</style>
     </section>
   );
 };

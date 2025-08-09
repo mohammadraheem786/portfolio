@@ -1,93 +1,47 @@
 import { motion } from "framer-motion";
 import { VerticalTimeline, VerticalTimelineElement } from 'react-vertical-timeline-component';
 import 'react-vertical-timeline-component/style.min.css';
-import { Briefcase, GraduationCap, Award, Users, Code, Video } from "lucide-react";
+import { Briefcase, Award } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 const Experience = () => {
   const experiences = [
     {
-      title: "Tech-Lead Intern",
-      company: "Liquidity Systems Pvt Ltd",
-      period: "2024 - Present",
+      title: "Backend Developer Intern",
+      company: "Devaus Software Solutions (Remote)",
+      period: "2025",
       type: "work",
-      description: "Leading a team of developers in building scalable fintech solutions. Implementing best practices, mentoring junior developers, and driving technical decisions for high-impact projects.",
-      technologies: ["React", "Node.js", "MongoDB", "Docker", "AWS"],
+      description: "Developing and deploying RESTful APIs for EdTech modules, securing endpoints with JWT authentication, and collaborating cross-functionally in an Agile environment.",
+      technologies: ["ReactJS","Node.js", "Express.js", "MongoDB", "JWT", "Authentication", "Agile","Authorization"],
       icon: Briefcase,
       color: "#3b82f6"
     },
-    {
-      title: "Campus Ambassador",
-      company: "The Student Spot",
-      period: "2024 - Present",
-      type: "leadership",
-      description: "Representing the organization on campus, organizing tech events, and building community engagement among students interested in technology and innovation.",
-      technologies: ["Leadership", "Event Management", "Community Building"],
-      icon: Users,
-      color: "#8b5cf6"
-    },
-    {
-      title: "Content Creator",
-      company: "Thunder Strike 771",
-      period: "2023 - Present",
-      type: "creative",
-      description: "Creating engaging tech content, tutorials, and Instagram reels. Developing video editing skills using Adobe Premiere Pro and building an online presence.",
-      technologies: ["Adobe Premiere Pro", "Content Strategy", "Social Media"],
-      icon: Video,
-      color: "#f59e0b"
-    },
-    {
-      title: "Full-Stack Developer",
-      company: "Freelance Projects",
-      period: "2023 - 2024",
-      type: "work",
-      description: "Developed various web applications including Drive Clone, URL Shortener, and YouTube Video Summarizer. Gained expertise in MERN stack and modern web technologies.",
-      technologies: ["MERN Stack", "REST APIs", "Database Design", "UI/UX"],
-      icon: Code,
-      color: "#10b981"
-    }
   ];
 
   const certifications = [
     {
-      title: "Salesforce Platform Developer I",
-      issuer: "Salesforce Trailhead",
+      title: "Managed Services Launchpad Program – Cloud",
+      issuer: "PwC Acceleration Center India",
+      date: "July 2025",
+      description: "Completed a hands-on training program focused on cloud-managed services, enterprise IT environments, and scalable infrastructure solutions.",
+      skills: ["Cloud Computing", "Managed Services", "Enterprise IT", "Scalable Infrastructure"]
+    },
+    {
+      title: "Data Analytics Essentials",
+      issuer: "Cisco Networking Academy",
       date: "2024",
-      credentialId: "SFD-2024-001",
-      skills: ["Apex", "Lightning Web Components", "SOQL", "Platform Development"]
+      description: "Gained foundational knowledge of data analytics, data visualization, data wrangling, and using analytics tools to drive data-driven decision making.",
+      skills: ["Data Analytics", "Data Visualization", "Data Wrangling", "Analytics Tools"]
     },
     {
-      title: "MongoDB Developer Path",
-      issuer: "MongoDB University",
-      date: "2023",
-      credentialId: "MDB-2023-DEV",
-      skills: ["MongoDB", "Aggregation", "Indexing", "Performance Optimization"]
-    },
-    {
-      title: "Docker Certified Associate",
-      issuer: "Docker",
-      date: "2023",
-      credentialId: "DCA-2023-CR",
-      skills: ["Containerization", "Docker Compose", "Kubernetes Basics", "DevOps"]
-    },
-    {
-      title: "AWS Cloud Practitioner",
-      issuer: "Amazon Web Services",
-      date: "2023",
-      credentialId: "AWS-CP-2023",
-      skills: ["Cloud Computing", "AWS Services", "Security", "Cost Optimization"]
+      title: "Java Programming",
+      issuer: "Simplilearn",
+      date: "2024",
+      description: "Covered core Java programming concepts including OOP, data structures, and application development.",
+      skills: ["Java", "Object-Oriented Programming", "Core Java", "Application Development"]
     }
   ];
-
-  const getIconColor = (type: string) => {
-    switch (type) {
-      case 'work': return '#3b82f6';
-      case 'leadership': return '#8b5cf6';
-      case 'creative': return '#f59e0b';
-      default: return '#10b981';
-    }
-  };
 
   return (
     <section id="experience" className="py-20 px-6 bg-background">
@@ -103,8 +57,7 @@ const Experience = () => {
             Experience & Journey
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            My professional journey showcasing growth from developer to tech lead, 
-            along with leadership roles and content creation endeavors.
+            My professional journey showcasing growth as a developer, along with continuous learning and upskilling through hands-on programs and certifications.
           </p>
         </motion.div>
 
@@ -200,7 +153,7 @@ const Experience = () => {
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground mb-3">
-                      Credential ID: {cert.credentialId}
+                      {cert.description}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {cert.skills.map((skill) => (

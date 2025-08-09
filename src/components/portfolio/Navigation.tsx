@@ -1,30 +1,28 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Home, User, Code, Award, Video, Mail } from "lucide-react";
+import { Menu, X, Home, User, Code, Award, Mail } from "lucide-react";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState("hero");
   const [isScrolled, setIsScrolled] = useState(false);
 
   const menuItems = [
-    { id: 'hero', label: 'Home', icon: Home },
-    { id: 'about', label: 'About', icon: User },
-    { id: 'projects', label: 'Projects', icon: Code },
-    { id: 'skills', label: 'Skills', icon: Award },
-    { id: 'experience', label: 'Experience', icon: Award },
-    { id: 'content', label: 'Content', icon: Video },
-    { id: 'contact', label: 'Contact', icon: Mail },
+    { id: "hero", label: "Home", icon: Home },
+    { id: "about", label: "About", icon: User },
+    { id: "projects", label: "Projects", icon: Code },
+    { id: "skills", label: "Skills", icon: Award },
+    { id: "experience", label: "Experience", icon: Award },
+    { id: "contact", label: "Contact", icon: Mail },
   ];
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
 
-      // Update active section based on scroll position
-      const sections = menuItems.map(item => item.id);
-      const currentSection = sections.find(section => {
+      const sections = menuItems.map((item) => item.id);
+      const currentSection = sections.find((section) => {
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
@@ -38,26 +36,35 @@ const Navigation = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+  const scrollToSection = (sectionId) => {
+    const navHeight = 70; // height of your fixed navbar
+    if (sectionId === "hero") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        const offsetTop =
+          element.getBoundingClientRect().top + window.scrollY - navHeight;
+        window.scrollTo({ top: offsetTop, behavior: "smooth" });
+      }
     }
-    setIsOpen(false);
+    // Delay closing mobile menu so click registers
+    setTimeout(() => setIsOpen(false), 150);
   };
 
   return (
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-background/90 backdrop-blur-md border-b border-border/50 shadow-lg' 
-          : 'bg-transparent'
+        isScrolled
+          ? "bg-background/90 backdrop-blur-md border-b border-border/50 shadow-lg"
+          : "bg-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6">
@@ -66,7 +73,7 @@ const Navigation = () => {
           <motion.div
             whileHover={{ scale: 1.05 }}
             className="text-xl font-bold bg-gradient-text bg-clip-text text-transparent cursor-pointer"
-            onClick={() => scrollToSection('hero')}
+            onClick={() => scrollToSection("hero")}
           >
             Mohammad Raheem
           </motion.div>
@@ -79,10 +86,10 @@ const Navigation = () => {
                 variant="ghost"
                 size="sm"
                 onClick={() => scrollToSection(item.id)}
-                className={`relative px-4 py-2 transition-all duration-300 ${
+                className={`relative px-4 py-2 transition-all duration-300 rounded-lg font-medium ${
                   activeSection === item.id
-                    ? 'text-primary bg-primary/10'
-                    : 'text-muted-foreground hover:text-primary hover:bg-primary/5'
+                    ? "text-primary bg-primary/10 shadow-inner"
+                    : "text-muted-foreground hover:text-primary hover:bg-primary/5"
                 }`}
               >
                 {item.label}
@@ -91,13 +98,14 @@ const Navigation = () => {
                     layoutId="activeTab"
                     className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary"
                     initial={false}
+                    transition={{ duration: 0.3 }}
                   />
                 )}
               </Button>
             ))}
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle */}
           <Button
             variant="ghost"
             size="sm"
@@ -113,7 +121,7 @@ const Navigation = () => {
           {isOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
+              animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
               className="md:hidden bg-card/95 backdrop-blur-md rounded-lg mt-2 overflow-hidden border border-border/50"
@@ -130,10 +138,10 @@ const Navigation = () => {
                       variant="ghost"
                       size="sm"
                       onClick={() => scrollToSection(item.id)}
-                      className={`w-full justify-start gap-3 ${
+                      className={`w-full justify-start gap-3 rounded-md font-medium ${
                         activeSection === item.id
-                          ? 'text-primary bg-primary/10'
-                          : 'text-muted-foreground hover:text-primary hover:bg-primary/5'
+                          ? "text-primary bg-primary/10"
+                          : "text-muted-foreground hover:text-primary hover:bg-primary/5"
                       }`}
                     >
                       <item.icon className="w-4 h-4" />

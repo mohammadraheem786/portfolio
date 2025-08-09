@@ -7,34 +7,36 @@ const About = () => {
   const highlights = [
     {
       icon: Briefcase,
-      title: "Tech-Lead Intern",
-      subtitle: "Liquidity Systems Pvt Ltd",
-      description: "Leading development initiatives and mentoring junior developers while building scalable fintech solutions."
+      title: "Backend Developer Intern",
+      subtitle: "Devaus Software Solutions (Remote)",
+      description:
+        "Developing and deploying RESTful APIs for EdTech modules, securing endpoints with JWT authentication, and collaborating cross-functionally in an Agile environment."
     },
     {
       icon: Code,
       title: "MERN Stack Projects",
-      subtitle: "Full-Stack Development",
-      description: "Built production-ready applications including Drive Clone, URL Shortener, and YouTube Video Summarizer."
+      subtitle: "Full-Stack Web Development",
+      description:
+        "Built production-ready applications including a Google Drive Clone, URL Shortener App, and E-commerce Cart, focusing on scalability, security, and clean code."
     },
     {
       icon: Users,
-      title: "Campus Ambassador",
-      subtitle: "The Student Spot",
-      description: "Representing and promoting educational initiatives while building community engagement."
+      title: "Diploma Graduate",
+      subtitle: "Electronics & Communication, SBTET Board",
+      description:
+        "Completed diploma with strong academic performance, building foundational knowledge in engineering and technology."
     },
-    {
-      icon: Video,
-      title: "Content Creator",
-      subtitle: "Thunder Strike 771",
-      description: "Creating engaging tech content and tutorials using Adobe Premiere Pro for video editing."
-    }
+    
   ];
 
   const skills = [
-    "JavaScript", "React.js", "Node.js", "MongoDB", "Express.js", 
-    "TypeScript", "Next.js", "Docker", "Git", "SQL", "Salesforce", 
-    "Adobe Premiere Pro", "REST APIs", "GraphQL", "AWS"
+    "Java", "Python", "JavaScript", "C", "Python (familiar)",
+    "React.js", "Node.js", "Express.js", "JSP", "Servlets",
+    "MySQL", "MongoDB",
+    "REST APIs", "JWT", "Git", "GitHub", "Postman",
+    "n8n", "Azure AI Foundry",
+    "OOPS", "DSA", "Operating Systems", "DBMS", "Computer Networks",
+    "Problem Solving", "Team Collaboration", "Adaptability", "Communication", "Leadership"
   ];
 
   return (
@@ -51,10 +53,7 @@ const About = () => {
             About Me
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            I'm a passionate MERN stack developer with a keen interest in building innovative web solutions. 
-            Currently working as a Tech-Lead Intern, I combine technical expertise with leadership skills 
-            to deliver exceptional digital experiences. When I'm not coding, you'll find me creating content 
-            and sharing knowledge with the developer community.
+            I am a detail-oriented and performance-focused Full Stack Developer skilled in Java, Python, and modern web technologies. Experienced in designing and developing robust, scalable applications with a strong emphasis on code quality and security. I thrive in collaborative Agile teams and am passionate about continuous learning and sharing knowledge with the tech community.
           </p>
         </motion.div>
 
@@ -113,8 +112,8 @@ const About = () => {
                 viewport={{ once: true }}
                 whileHover={{ scale: 1.05 }}
               >
-                <Badge 
-                  variant="secondary" 
+                <Badge
+                  variant="secondary"
                   className="px-4 py-2 text-sm bg-card/50 hover:bg-primary/10 hover:text-primary border border-border/50 hover:border-primary/50 transition-all duration-300"
                 >
                   {skill}

@@ -24,11 +24,11 @@ ChartJS.register(
 
 const Skills = () => {
   const technicalSkills = {
-    labels: ['JavaScript', 'React.js', 'Node.js', 'MongoDB', 'TypeScript', 'Express.js'],
+    labels: ['JavaScript', 'React.js', 'Node.js', 'MongoDB', 'Express.js'],
     datasets: [
       {
         label: 'Proficiency Level',
-        data: [90, 85, 80, 75, 70, 85],
+        data: [90, 60, 80, 75, 70, 85],
         backgroundColor: [
           'rgba(59, 130, 246, 0.8)',
           'rgba(147, 51, 234, 0.8)',
@@ -52,7 +52,7 @@ const Skills = () => {
   };
 
   const toolsSkills = {
-    labels: ['Git', 'Docker', 'AWS', 'Salesforce', 'Adobe Premiere Pro', 'Figma'],
+    labels: ['Git', 'Figma','n8n', 'Postman', 'Azure AI Foundry','MySQL'],
     datasets: [
       {
         data: [85, 70, 65, 75, 80, 60],
@@ -142,7 +142,6 @@ const Skills = () => {
     { skill: "Problem Solving", level: 88 },
     { skill: "Communication", level: 82 },
     { skill: "Project Management", level: 78 },
-    { skill: "Mentoring", level: 80 },
   ];
 
   return (

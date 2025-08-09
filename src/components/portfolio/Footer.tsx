@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Github, Linkedin, Instagram, Youtube, Mail, Phone, MapPin, Heart, ArrowUp } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, MapPin, Heart, ArrowUp } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -9,28 +9,16 @@ const Footer = () => {
   const socialLinks = [
     {
       icon: Github,
-      href: "https://github.com/mohammadraheem",
+      href: "https://github.com/mohammadraheem786",
       label: "GitHub",
       color: "hover:text-gray-400"
     },
     {
       icon: Linkedin,
-      href: "https://linkedin.com/in/mohammadraheem",
+      href: "https://www.linkedin.com/in/mohammad-raheem-400783294/",
       label: "LinkedIn",
       color: "hover:text-blue-500"
     },
-    {
-      icon: Instagram,
-      href: "https://instagram.com/thunder_strike_771",
-      label: "Instagram",
-      color: "hover:text-pink-500"
-    },
-    {
-      icon: Youtube,
-      href: "https://youtube.com/@thunder_strike_771",
-      label: "YouTube",
-      color: "hover:text-red-500"
-    }
   ];
 
   const quickLinks = [
@@ -45,18 +33,18 @@ const Footer = () => {
   const contactInfo = [
     {
       icon: Mail,
-      text: "mohammad.raheem@example.com",
-      href: "mailto:mohammad.raheem@example.com"
+      text: "mohammadraheem359@gmail.com",
+      href: "mailto:mohammadraheem359@gmail.com"
     },
     {
       icon: Phone,
-      text: "+91 9876543210",
-      href: "tel:+919876543210"
+      text: "+91 7780468200",
+      href: "tel:+917780468200"
     },
     {
       icon: MapPin,
-      text: "Mumbai, India",
-      href: "https://maps.google.com/?q=Mumbai,India"
+      text: "Hyderabad, India",
+      href: "https://maps.google.com/?q=Hyderabad,India"
     }
   ];
 
@@ -88,10 +76,8 @@ const Footer = () => {
               Mohammad Raheem
             </h3>
             <p className="text-muted-foreground leading-relaxed mb-6 max-w-md">
-              MERN Stack Developer, Tech-Lead Intern, and Content Creator passionate about 
-              building innovative web solutions and sharing knowledge with the developer community.
+              Full Stack Developer & Backend Engineering Enthusiast passionate about building robust web solutions and sharing knowledge with the community.
             </p>
-            
             <div className="flex gap-4">
               {socialLinks.map((social) => (
                 <motion.a
@@ -102,6 +88,7 @@ const Footer = () => {
                   className={`p-3 rounded-full bg-muted/20 hover:bg-muted/40 transition-all duration-300 group ${social.color}`}
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   whileTap={{ scale: 0.95 }}
+                  aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5 transition-colors duration-300" />
                 </motion.a>
@@ -188,6 +175,7 @@ const Footer = () => {
               size="sm"
               onClick={scrollToTop}
               className="border-primary/20 hover:border-primary hover:bg-primary/10"
+              aria-label="Scroll to top"
             >
               <ArrowUp className="w-4 h-4 mr-1" />
               Top
